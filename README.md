@@ -15,3 +15,6 @@
 
 ## v0.1.3
 Merged narrow-screen navigation, expanded worldbook parameters, collapsible character definitions and outlined controls.
+
+## v0.1.4
+移动侧栏过渡与目录位置记忆、Markdown 基础预览及文档排版工具、实时字符统计、酒馆参数术语与正则双栏及放大编辑。
