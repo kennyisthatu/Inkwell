@@ -12,3 +12,6 @@
 
 ## V0.1.2
 手机端左侧工作台/角色卡导航，世界书左右抽屉与遮罩；PNG 角色卡导入导出（tEXt chara / ccv3）；内嵌正则使用 data.extensions.regex_scripts，保留导入规则的其他字段，不执行替换代码。无独立正则库。沿用原 IndexedDB。更新前请备份。TT 酒馆兼容性及 Safari 实机待验证。
+
+## v0.1.3
+Merged narrow-screen navigation, expanded worldbook parameters, collapsible character definitions and outlined controls.
