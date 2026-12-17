@@ -18,3 +18,6 @@ Merged narrow-screen navigation, expanded worldbook parameters, collapsible char
 
 ## v0.1.4
 移动侧栏过渡与目录位置记忆、Markdown 基础预览及文档排版工具、实时字符统计、酒馆参数术语与正则双栏及放大编辑。
+
+## v0.1.5
+Mobile drawer viewport sizing, compact editor and regex controls, directory group management.
