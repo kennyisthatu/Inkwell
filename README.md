@@ -1,0 +1,11 @@
+# Inkwell v0.1.0
+本地优先的酒馆角色卡与世界书编辑器。静态网页，无服务器依赖。
+
+## 部署
+将本目录全部文件上传到 GitHub 仓库根目录。GitHub Settings → Pages → Deploy from a branch → main / root → Save。也可使用 Cloudflare Pages，构建命令留空，输出目录为根目录。开发时可用 `python -m http.server 8000`，通过 localhost 访问。
+
+## 数据
+使用 IndexedDB，数据仅保存在当前浏览器与站点来源。定期导出完整备份。导入文件创建副本。不要清理站点数据。导出角色卡 V2 JSON 或独立世界书 JSON。未知字段尽量保留；跨格式条目复制仅映射基础参数，需核对高级参数。
+
+## 当前限制
+纯文本和文档模式目前共用文本编辑器，预览为纯文本。尚无 Markdown 渲染、拖拽排序、历史版本、批量操作、来源同步、PNG 导入、完整高级参数编辑。尚未在 TT 酒馆和 iPad 实机测试。请先使用测试角色卡验证。
