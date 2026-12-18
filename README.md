@@ -26,3 +26,7 @@ Mobile drawer viewport sizing, compact editor and regex controls, directory grou
 - 开场白长文本编辑、实时字符统计及备用开场白管理。
 - 世界书目录、标签和排版工具轻量化。
 - 移动侧栏改用固定边缘定位及安全区适配；Safari 原生工具栏仍需实机验证。
+
+### v0.1.7
+- Unified entry menus, tab close controls and document toolbar across screen sizes.
+- Applied writing font, size and line spacing to text, document and preview modes; retained monospace for regex.
