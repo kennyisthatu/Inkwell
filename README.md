@@ -30,3 +30,6 @@ Mobile drawer viewport sizing, compact editor and regex controls, directory grou
 ### v0.1.7
 - Unified entry menus, tab close controls and document toolbar across screen sizes.
 - Applied writing font, size and line spacing to text, document and preview modes; retained monospace for regex.
+
+### v0.1.8
+编辑器字体预览、字号行距联动、宋体与文楷在线字体、自定义 HTTPS 字体及本地字体上传。在线字体依赖 Google Fonts 网络访问；失败时提示并回退。上传字体保存在本机工作区及完整备份中。

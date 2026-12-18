@@ -35,3 +35,8 @@ button:where(:not(.primary):not(.cover):not(.drawer-shade)){border:1px solid var
 #app .entry-row>button:focus-visible,#app .entry-tab>button:focus-visible,#app .document-tools>button:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
 #app textarea.writing-field,#app textarea.raw-input,#app textarea.document-input,#app textarea.greeting-text,#app .markdown-preview{font-family:var(--font,system-ui,sans-serif);font-size:var(--size,15px);line-height:var(--leading,1.8)}
 #app .regex-editor textarea,.full-editor textarea,#app .markdown-preview pre,#app .markdown-preview code{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* Writing preferences: override native form font and earlier editor rules. */
+#app textarea.writing-field,#app textarea.raw-input,#app textarea.document-input,#app textarea.greeting-text,#app .markdown-preview,#app .font-sample{font-family:var(--font,system-ui,sans-serif)!important;font-size:var(--size,15px)!important;line-height:var(--leading,1.8)!important;font-weight:400;}
+#app .regex-editor textarea,.full-editor textarea,#app .markdown-preview pre,#app .markdown-preview code{font-family:ui-monospace,Menlo,Consolas,monospace!important;}
+#app .font-sample{border:1px solid var(--line,#ddd);border-radius:9px;padding:16px;background:var(--bg,#fff);max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}#app .font-sample p{margin:0 0 .8em}#app .font-sample p:last-child{margin:0}.font-note{margin:6px 0 14px;line-height:1.6}
