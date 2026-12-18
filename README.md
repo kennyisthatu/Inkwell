@@ -21,3 +21,8 @@ Merged narrow-screen navigation, expanded worldbook parameters, collapsible char
 
 ## v0.1.5
 Mobile drawer viewport sizing, compact editor and regex controls, directory group management.
+
+## v0.1.6
+- 开场白长文本编辑、实时字符统计及备用开场白管理。
+- 世界书目录、标签和排版工具轻量化。
+- 移动侧栏改用固定边缘定位及安全区适配；Safari 原生工具栏仍需实机验证。
