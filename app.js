@@ -1,4 +1,4 @@
-import {regexLab} from './regex-lab.js?v=0.3.1';
+import {regexLab} from './regex-lab.js?v=0.3.2';
 import * as cloud from './cloud.js?v=0.2.0';
 const $=s=>document.querySelector(s), app=$('#app'); const uid=()=>crypto.randomUUID(); const clone=x=>JSON.parse(JSON.stringify(x));
 const initial=()=>({cards:[],books:[],folders:[],prefs:{theme:'light',size:15,leading:1.8,font:'system-ui'},seen:false});
