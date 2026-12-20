@@ -43,3 +43,16 @@ button:where(:not(.primary):not(.cover):not(.drawer-shade)){border:1px solid var
 .account-dialog{width:min(420px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:inherit}.account-dialog::backdrop{background:#0006}.account-dialog input,.account-dialog button{display:block;width:100%;margin:10px 0}.account-dialog p{overflow-wrap:anywhere}#account{white-space:nowrap;flex-shrink:0}@media(max-width:760px){#account{padding:6px 9px;font-size:12px}header #status{max-width:25%}}
 .regex-lab .lab-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.regex-lab .lab-row select{width:auto;flex:1;min-width:90px}.regex-lab .lab-stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:center;overflow:auto}.regex-lab iframe{width:100%;max-width:100%;height:58vh;min-height:320px;border:0;border-radius:8px;background:#191919}.regex-lab details{margin-top:14px;border:1px solid var(--line);border-radius:9px;padding:12px}.regex-lab summary{cursor:pointer}.regex-lab textarea{font:13px/1.6 monospace;min-height:90px}.regex-lab pre{white-space:pre-wrap;overflow-wrap:anywhere}.regex-lab .lab-fields input{flex:1;width:auto;min-width:100px}.regex-lab .lab-status{font-size:13px;color:var(--fg)}
 .regex-lab .lab-field-head{justify-content:space-between;margin:12px 0 4px}.regex-lab .lab-fields textarea{width:100%;min-height:64px;resize:vertical;font:inherit;box-sizing:border-box}.regex-lab .lab-field-head button{font-size:12px;padding:5px 9px}
+/* Minimal welcome page; scoped to avoid changing the workspace. */
+body.welcome-page{--welcome-bg:#f8f7f4;--welcome-fg:#242424;--welcome-muted:#77736c;--welcome-line:#dedbd5;background:var(--welcome-bg);color:var(--welcome-fg)}
+body.dark.welcome-page{--welcome-bg:#181818;--welcome-fg:#eee;--welcome-muted:#aaa59c;--welcome-line:#393939}
+body.welcome-page header{background:var(--welcome-bg);border:0;padding-inline:clamp(20px,5vw,56px)}
+body.welcome-page header #account{margin-left:auto;background:transparent;border:0;color:var(--welcome-fg)}
+body.welcome-page header #status{display:none}
+.welcome.welcome-new{display:flex;flex-direction:column;min-height:calc(100vh - 54px);min-height:calc(100dvh - 54px);max-width:none;margin:0;padding:0 clamp(20px,5vw,56px) max(22px,env(safe-area-inset-bottom));text-align:center}
+.welcome-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0 64px;gap:18px}
+.welcome-new h1{font:italic clamp(76px,13vw,132px)/1 Georgia,serif;letter-spacing:-.075em;margin:0;color:var(--welcome-fg)}
+.welcome-new .eyebrow{letter-spacing:.24em;font-size:10px;margin:0;color:var(--welcome-muted)}
+.welcome-new .welcome-tagline{font:italic 16px/1.5 Georgia,serif;color:var(--welcome-muted);margin:0}
+.welcome-actions{margin-top:18px}.welcome-actions button{min-width:156px;padding:12px 20px;border-radius:4px;background:var(--welcome-fg);color:var(--welcome-bg);border:1px solid var(--welcome-fg)}
+.welcome-foot{border-top:1px solid var(--welcome-line);padding-top:18px;text-align:left;color:var(--welcome-muted);font-size:11px}
