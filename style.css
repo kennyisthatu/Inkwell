@@ -58,3 +58,7 @@ body.welcome-page header #status{display:none}
 .welcome-foot{border-top:1px solid var(--welcome-line);padding-top:18px;text-align:left;color:var(--welcome-muted);font-size:11px}
 
 header a#home,header a#home:visited,header a#home:hover,header a#home:active{color:inherit;text-decoration:none;}
+
+.regex-lab .lab-section-title{font-size:14px;font-weight:650;margin:16px 0 8px;line-height:1.5}
+.regex-lab .lab-testing{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 12%,transparent);margin-top:18px;padding-top:2px}
+.regex-lab .lab-generate{background:#252525;color:#fff;border-color:#252525}
