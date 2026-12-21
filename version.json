@@ -1,7 +1,14 @@
 {
   "channel": "stable",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "history": [
+    {
+      "version": "0.4.6",
+      "notes": [
+        "历史更新日志仅展示最近三个版本。",
+        "明确编辑器字体作用范围，支持正则预览加载 HTTPS 在线字体及样式表。"
+      ]
+    },
     {
       "version": "0.4.5",
       "notes": [
