@@ -56,3 +56,5 @@ body.welcome-page header #status{display:none}
 .welcome-new .welcome-tagline{font:italic 16px/1.5 Georgia,serif;color:var(--welcome-muted);margin:0}
 .welcome-actions{margin-top:18px}.welcome-actions button{min-width:156px;padding:12px 20px;border-radius:4px;background:var(--welcome-fg);color:var(--welcome-bg);border:1px solid var(--welcome-fg)}
 .welcome-foot{border-top:1px solid var(--welcome-line);padding-top:18px;text-align:left;color:var(--welcome-muted);font-size:11px}
+
+header a#home,header a#home:visited,header a#home:hover,header a#home:active{color:inherit;text-decoration:none;}
