@@ -1,4 +1,4 @@
-# Inkwell V0.4.4 · Local Edition
+# Inkwell V0.4.5 · Local Edition
 
 纯本地酒馆创作工具。无需注册登录，不连接 Supabase。作品存储于浏览器 IndexedDB。
 
@@ -15,3 +15,5 @@
 V0.4.3：统一导入和导出标题映射，JSON 与 PNG 共用校验后的导出对象；保留 V2/V3 原规范及其他参数。
 
 V0.4.4：正则选择与测试设置分区，调整测试按钮位置和名称，保留原有操作逻辑。
+
+V0.4.5：新增版本管理。上传全部文件及 releases/0.4.5/ 目录。首次成功启用 Service Worker 后固定当前版本；之后发布时必须保留历史 releases 目录，新增完整版本目录，更新各 JS/CSS 资源版本参数与 updates.js 的 VERSION，最后更新 version.json。不要删除旧版本资源。更新缓存以站点路径区分；Beta 必须独立路径、独立 worker 与 channel，不能直接复用正式版清单。本包仅正式渠道。浏览器清理缓存、禁用 Service Worker 或首次访问时无法保证延迟更新；同一正式站点多个标签页共享已激活版本，建议更新前关闭其他编辑标签页。
