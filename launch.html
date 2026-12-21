@@ -1,6 +1,14 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inkwell.</title></head>
-<body><header><button id="nav-toggle" aria-label="打开导航" hidden>☰</button><a id="home" href="#welcome" aria-label="返回欢迎页">Inkwell.</a><span id="release-badge"></span><span id="status"></span><button id="back">返回工作台</button></header><div id="app"></div><input id="file" type="file" accept=".json,.inkwell" hidden>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inkwell.</title><style>
+body.inkwell-booting{margin:0;background:#fff;color:#242424;font:14px system-ui,sans-serif}
+body.inkwell-booting>header{box-sizing:border-box;height:54px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #e5e5e5}
+body.inkwell-booting>header #home,body.inkwell-booting>header #home:visited{font:italic 27px Georgia,serif;color:#242424;text-decoration:none}
+body.inkwell-booting>header #home:focus-visible{outline:2px solid #888;outline-offset:3px}
+body.inkwell-booting>header #back{display:none}
+body.inkwell-booting #boot-action{font:inherit;color:#242424;background:#fff;border:1px solid #ddd;border-radius:8px;cursor:pointer}
+body.inkwell-booting #boot-action:focus-visible{outline:2px solid #888;outline-offset:2px}
+</style></head>
+<body class="inkwell-booting"><header><button id="nav-toggle" aria-label="打开导航" hidden>☰</button><a id="home" href="#welcome" aria-label="返回欢迎页">Inkwell.</a><span id="release-badge"></span><span id="status"></span><button id="back">返回工作台</button></header><div id="app"></div><input id="file" type="file" accept=".json,.inkwell" hidden>
 <section id="boot" style="font:16px system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:24px;line-height:1.7"><h1 style="font:italic 36px Georgia,serif">Inkwell.</h1><p id="boot-note">正在打开工作区…</p><button id="boot-action" hidden style="padding:10px 18px">重试</button></section>
 <script>
 (async()=>{'use strict';
@@ -17,7 +25,7 @@ async function manifest(){const url=new URL('version.json',root);url.searchParam
 async function prepare(v){await Promise.all(files.map(async f=>{const url=releaseURL(v,f),text=await get(url,30000);if(!text.trim()||/^\s*(?:<!doctype html|<html\b)/i.test(text))throw Error('版本资源内容错误：'+url.pathname)}))}
 function pin(v){if(!compatible(v))throw Error('版本不兼容：'+v);localStorage.setItem(pinKey,v);if(localStorage.getItem(pinKey)!==v)throw Error('浏览器未能保存版本选择')}
 async function retireLegacyWorker(){if(!('serviceWorker'in navigator))return;try{const r=await navigator.serviceWorker.getRegistration(root.href);if(r&&r.scope===root.href){const next=await navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.pathname,updateViaCache:'none'});await next.update();}}catch(e){console.warn('旧版缓存接管检查：',e)}}
-async function load(v){window.InkwellRelease=Object.freeze({version:v,root:root.href,manifest,compare,prepare,pin});const css=document.createElement('link');css.rel='stylesheet';css.href=releaseURL(v,'style.css');await new Promise((ok,no)=>{css.onload=ok;css.onerror=()=>{css.remove();no(Error('样式资源加载失败'))};document.head.append(css)});await import(releaseURL(v,'app.js').href);boot.remove()}
+async function load(v){window.InkwellRelease=Object.freeze({version:v,root:root.href,manifest,compare,prepare,pin});const css=document.createElement('link');css.rel='stylesheet';css.href=releaseURL(v,'style.css');await new Promise((ok,no)=>{css.onload=ok;css.onerror=()=>{css.remove();no(Error('样式资源加载失败'))};document.head.append(css)});await import(releaseURL(v,'app.js').href);boot.remove();document.body.classList.remove('inkwell-booting')}
 async function enter(){action.hidden=true;try{let pinned=localStorage.getItem(pinKey);if(pinned&&!compatible(pinned))throw Error('保存的版本号不兼容：'+pinned);if(pinned){await load(pinned);return}const m=await manifest();if(!compatible(m.version))throw Error('修复版尚未完整发布（当前清单 '+m.version+'）');let legacy=!!(localStorage.getItem('inkwell-scene')||localStorage.getItem('inkwell-update-stable'));try{if('caches'in window&&await caches.has('inkwell-release:'+root.pathname+':meta'))legacy=true}catch{}const install=async()=>{action.hidden=true;show('正在验证版本资源…');try{await prepare(m.version);pin(m.version);await load(m.version)}catch(e){show('启动失败：'+e.message,'重试',enter)}};if(legacy){show('检测到旧版工作区。旧更新系统需要一次手动迁移至 v'+m.version+'；不会清除作品或偏好设置。建议先在旧页面导出完整备份。','进入修复版',install)}else await install()}catch(e){show('启动失败：'+e.message,'重试',enter)}}
 void retireLegacyWorker();await enter();
 })();
